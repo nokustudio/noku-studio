@@ -83,6 +83,8 @@ module.exports = async function handler(req, res) {
   }
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate=86400');
+  // ponytail: 1 min edge cache (the Shopify data is baked into the page), so a Shopify
+  // edit shows within ~1-2 min. Add a Shopify webhook that purges it if that's too slow.
+  res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate=86400');
   res.status(status).send(html);
 };

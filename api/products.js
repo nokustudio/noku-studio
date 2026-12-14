@@ -86,8 +86,8 @@ module.exports = async function handler(req, res) {
     console.error('Products SSR: Shopify fetch failed', err);
   }
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  // ponytail: 5 min edge cache; a Shopify change shows on /products within ~5 min.
+  // ponytail: 1 min edge cache; a Shopify change shows on /products within ~1-2 min.
   // Shorten s-maxage if that's too slow, or add a Shopify webhook that purges it.
-  res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=86400');
+  res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate=86400');
   res.status(200).send(html);
 };
