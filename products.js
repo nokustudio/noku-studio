@@ -373,7 +373,12 @@ async function fetchProductsFromShopify() {
 
 // ─── MAPPING HELPERS FOR FILTERING ───
 
+// Shopify metafield custom.space ("Living", "Dining", "Bedroom", "Study"; list several as
+// "Living, Bedroom"). Only products where it's empty fall back to guessing from handle/type.
 function getProductSpace(p) {
+  const space = p.space?.value?.trim();
+  if (space) return space;
+
   const type = (p.productType || '').toLowerCase();
   const handle = (p.handle || '').toLowerCase();
   const desc = (p.description || '').toLowerCase();

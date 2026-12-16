@@ -27,6 +27,7 @@
             altText
           }
           purchaseMode: metafield(namespace: "custom", key: "purchasemode") { value }
+          space: metafield(namespace: "custom", key: "space") { value }
           featuredVariant: metafield(namespace: "custom", key: "featured_variant") {
             reference {
               ... on ProductVariant {
