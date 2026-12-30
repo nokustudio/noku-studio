@@ -24,6 +24,7 @@ function isPurchasable(p) {
 
 // ─── FALLBACK PRODUCT CATALOG DATA ───
 // Used immediately for instant render, and as a fallback if the API is offline.
+// Also the source of the fallback collection pills. Collections last pulled from Shopify 2026-12-30.
 const FALLBACK_PRODUCTS = [
   {
     id: "gid://shopify/Product/7325874651194",
@@ -32,7 +33,7 @@ const FALLBACK_PRODUCTS = [
     description: "A meditation on silence. Mid-Century proportions paired with honest joinery. Rooted in our Chandigarh lineage, reimagined for contemporary living.",
     productType: "sofa",
     tags: ["sofa", "fabric", "leather"],
-    collections: { edges: [{ node: { title: "Of Stillness", handle: "of-stillness" } }] },
+    collections: { edges: [{ node: { title: "Of Stillness", handle: "ofstillness" } }] },
     featuredImage: {
       url: "https://cdn.prod.website-files.com/668005cedc17dd78060b98a8/697c99b2583745be71136547_Noku_ofStillness_Sofa_grooved_02.jpeg",
       altText: "Grooved Sofa"
@@ -56,7 +57,7 @@ const FALLBACK_PRODUCTS = [
     description: "Celebrating mid-century restraint and fine craftsmanship. An elegant visual weight with refined lines.",
     productType: "chair",
     tags: ["chair", "lounge", "fabric", "leather"],
-    collections: { edges: [{ node: { title: "Of Stillness", handle: "of-stillness" } }] },
+    collections: { edges: [{ node: { title: "Of Stillness", handle: "ofstillness" } }] },
     featuredImage: {
       url: "https://cdn.prod.website-files.com/668005cedc17dd78060b98a8/697c7724c1a8d27260d62288_Noku_ofStillness_Lounge_chair_02.jpeg",
       altText: "Bask Chair"
@@ -80,7 +81,7 @@ const FALLBACK_PRODUCTS = [
     description: "Lightweight dining joinery in warm hardwood finishes. Perfect blend of comfort and structural honesty.",
     productType: "chair",
     tags: ["chair", "dining"],
-    collections: { edges: [{ node: { title: "Of Stillness", handle: "of-stillness" } }] },
+    collections: { edges: [{ node: { title: "Of Stillness", handle: "ofstillness" } }] },
     featuredImage: {
       url: "https://cdn.prod.website-files.com/668005cedc17dd78060b98a8/697c99b2583745be7113654a_Noku_ofStillness_Dining_chair_03.jpeg",
       altText: "Ripple Chair"
@@ -104,7 +105,7 @@ const FALLBACK_PRODUCTS = [
     description: "Premium solid teak workstation with elegant brass detailing. Built to inspire intent and focus.",
     productType: "table",
     tags: ["table", "study", "brass"],
-    collections: { edges: [{ node: { title: "Of Stillness", handle: "of-stillness" } }] },
+    collections: { edges: [{ node: { title: "Of Stillness", handle: "ofstillness" } }] },
     featuredImage: {
       url: "https://cdn.prod.website-files.com/668005cedc17dd78060b98a8/697c7d6f73c94da715b34a92_Noku_ofStillness_Study_table_03.jpeg",
       altText: "Stylus Table"
@@ -128,7 +129,7 @@ const FALLBACK_PRODUCTS = [
     description: "A design statement of quiet elegance, wood, and upholstery. Handmade in India.",
     productType: "barstool",
     tags: ["barstool", "leather", "fabric"],
-    collections: { edges: [{ node: { title: "Of Stillness", handle: "of-stillness" } }] },
+    collections: { edges: [{ node: { title: "Of Stillness", handle: "ofstillness" } }] },
     featuredImage: {
       url: "https://cdn.prod.website-files.com/667fb0113927090bb47059e6/67cfdbb331dba957c997c00e_5d1622c83584a245197f9005889b2b06_Noku_ofStillness_Barstool_03%20copy.webp",
       altText: "Stilt Barstool"
@@ -152,7 +153,7 @@ const FALLBACK_PRODUCTS = [
     description: "Vernacular lines combined with modern ergonomics. Features solid joinery and drawer space.",
     productType: "table",
     tags: ["table", "study"],
-    collections: { edges: [{ node: { title: "Of Memories", handle: "of-memories" } }] },
+    collections: { edges: [{ node: { title: "Of Stillness", handle: "ofstillness" } }] },
     featuredImage: {
       url: "https://cdn.shopify.com/s/files/1/0565/9954/3866/files/T1_DSC09354.jpg?v=1769765035",
       altText: "Quill Study Table"
@@ -176,7 +177,7 @@ const FALLBACK_PRODUCTS = [
     description: "Compact design block with elegant, clean lines, ideal as a bedside companion or sofa accompaniment.",
     productType: "side table",
     tags: ["side table", "table"],
-    collections: { edges: [{ node: { title: "Of Stillness", handle: "of-stillness" } }] },
+    collections: { edges: [{ node: { title: "Of Stillness", handle: "ofstillness" } }] },
     featuredImage: {
       url: "https://cdn.prod.website-files.com/667fb0113927090bb47059e6/69c00d403fa184eebc59c05c_Side%20Table%2042%20B.png",
       altText: "Nook Side Table"
@@ -200,7 +201,7 @@ const FALLBACK_PRODUCTS = [
     description: "Deep, comfortable, and beautifully finished sofa. A warm center point for your living room conversations.",
     productType: "sofa",
     tags: ["sofa", "lounge", "fabric", "leather"],
-    collections: { edges: [{ node: { title: "Of Memories", handle: "of-memories" } }] },
+    collections: { edges: [{ node: { title: "Of Stillness", handle: "ofstillness" } }] },
     featuredImage: {
       url: "https://cdn.shopify.com/s/files/1/0565/9954/3866/files/Noku_ofStillness_Sofa_04.webp?v=1769765673", // reusable quality placeholder
       altText: "Dune Sofa"
@@ -224,7 +225,7 @@ const FALLBACK_PRODUCTS = [
     description: "Elegant seating block with options for premium fabrics or leather, detailed with fine line stitch work.",
     productType: "bench",
     tags: ["bench", "fabric", "leather"],
-    collections: { edges: [{ node: { title: "Of Memories", handle: "of-memories" } }] },
+    collections: { edges: [{ node: { title: "Of Stillness", handle: "ofstillness" } }] },
     featuredImage: {
       url: "https://cdn.shopify.com/s/files/1/0565/9954/3866/files/DSC09382.webp?v=1769766216", // fallback visual
       altText: "Float Bench"
@@ -248,7 +249,7 @@ const FALLBACK_PRODUCTS = [
     description: "Curved headboard bed with subtle spindle rod structures. Celebrating Chandigarh-heritage craft.",
     productType: "bed",
     tags: ["bed"],
-    collections: { edges: [{ node: { title: "Of Memories", handle: "of-memories" } }] },
+    collections: { edges: [{ node: { title: "Of Stillness", handle: "ofstillness" } }] },
     featuredImage: {
       url: "https://cdn.shopify.com/s/files/1/0565/9954/3866/files/Rodbed3.png?v=1774860971",
       altText: "Rod Bed"
@@ -272,7 +273,7 @@ const FALLBACK_PRODUCTS = [
     description: "Timeless four-poster bed framing your rest. Built in solid teak and ash structures.",
     productType: "bed",
     tags: ["bed"],
-    collections: { edges: [{ node: { title: "Of Stillness", handle: "of-stillness" } }] },
+    collections: { edges: [{ node: { title: "Of Stillness", handle: "ofstillness" } }] },
     featuredImage: {
       url: "https://cdn.shopify.com/s/files/1/0565/9954/3866/files/Poster_bed_with_mattress_iso.webp?v=1769772487", // fallback visual
       altText: "Arbor Poster Bed"
@@ -296,7 +297,7 @@ const FALLBACK_PRODUCTS = [
     description: "Centring dining spaces with a soft, round circular form. Features rich grain patterns in solid wood.",
     productType: "table",
     tags: ["table", "dining"],
-    collections: { edges: [{ node: { title: "Of Exploration", handle: "of-exploration" } }] },
+    collections: { edges: [{ node: { title: "Of Stillness", handle: "ofstillness" } }] },
     featuredImage: {
       url: "https://cdn.prod.website-files.com/667fb0113927090bb47059e6/69c00d403fa184eebc59c05c_Side%20Table%2042%20B.png", // fallback
       altText: "Eclipse Dining Table"
@@ -308,6 +309,230 @@ const FALLBACK_PRODUCTS = [
             id: "gid://shopify/ProductVariant/40583460683834",
             title: "Teak",
             price: { amount: "47000.0", currencyCode: "INR" }
+          }
+        }
+      ]
+    }
+  },
+  {
+    id: "gid://shopify/Product/7717173526586",
+    title: "Dining Table 43 B1",
+    handle: "dining-table-43-b1",
+    description: "Solid teak wood dining table",
+    productType: "table",
+    tags: [],
+    collections: { edges: [{ node: { title: "Of Memories", handle: "of-memories" } }] },
+    space: { value: "Dining" },
+    featuredImage: {
+      url: "https://cdn.shopify.com/s/files/1/0565/9954/3866/files/Noku_ofMemories_DiningTable43B1_01_99e31a4c-5bc9-4133-ba72-48db3d6b1373.webp?v=1797250209",
+      altText: "Dining Table 43 B1"
+    },
+    variants: {
+      edges: [
+        {
+          node: {
+            id: "gid://shopify/ProductVariant/42045655711802",
+            title: "Teak",
+            price: { amount: "65000.0", currencyCode: "INR" }
+          }
+        }
+      ]
+    }
+  },
+  {
+    id: "gid://shopify/Product/7717634310202",
+    title: "Side Table 05",
+    handle: "side-table-05",
+    description: "Teak finish side table with a single drawer and brass knobs",
+    productType: "side table",
+    tags: [],
+    collections: { edges: [{ node: { title: "Of Memories", handle: "of-memories" } }] },
+    space: { value: "Bedroom" },
+    featuredImage: {
+      url: "https://cdn.shopify.com/s/files/1/0565/9954/3866/files/Noku_ofMemories_SideTable05A1_01.webp?v=1797273671",
+      altText: "Side Table 05"
+    },
+    variants: {
+      edges: [
+        {
+          node: {
+            id: "gid://shopify/ProductVariant/42047916507194",
+            title: "Teak",
+            price: { amount: "24000.0", currencyCode: "INR" }
+          }
+        }
+      ]
+    }
+  },
+  {
+    id: "gid://shopify/Product/7720685961274",
+    title: "Sofa 35 A3",
+    handle: "sofa-35-a3",
+    description: "A 3-seater sofa with upholstered seat, armrest and backrest. Lathed frame details on either side with a floating plank to one side to be used as a side table.",
+    productType: "sofa",
+    tags: [],
+    collections: { edges: [{ node: { title: "Of Memories", handle: "of-memories" } }] },
+    space: { value: "Living" },
+    featuredImage: {
+      url: "https://cdn.shopify.com/s/files/1/0565/9954/3866/files/Noku_ofMemories_Sofa35A3_02_fba463b7-eaae-4800-897e-5607fbc04604.webp?v=1797424343",
+      altText: "Sofa 35 A3"
+    },
+    variants: {
+      edges: [
+        {
+          node: {
+            id: "gid://shopify/ProductVariant/42059464900666",
+            title: "Teak",
+            price: { amount: "107000.0", currencyCode: "INR" }
+          }
+        }
+      ]
+    }
+  },
+  {
+    id: "gid://shopify/Product/7721778118714",
+    title: "Side Table 07 A3",
+    handle: "side-table-07-a3",
+    description: "Teak finish side table with a single drawer with a wooden knob on top and slatted shelf at the bottom.",
+    productType: "side table",
+    tags: [],
+    collections: { edges: [{ node: { title: "Of Memories", handle: "of-memories" } }] },
+    space: { value: "Bedroom" },
+    featuredImage: {
+      url: "https://cdn.shopify.com/s/files/1/0565/9954/3866/files/Noku_ofMemories_SideTable07A3_01.webp?v=1797426717",
+      altText: "Side Table 07 A3"
+    },
+    variants: {
+      edges: [
+        {
+          node: {
+            id: "gid://shopify/ProductVariant/42060931858490",
+            title: "Teak",
+            price: { amount: "27000.0", currencyCode: "INR" }
+          }
+        }
+      ]
+    }
+  },
+  {
+    id: "gid://shopify/Product/7667267993658",
+    title: "Mahjong Table",
+    handle: "mahjong-table",
+    description: "A quiet play of colour and craft, this table brings a game-board rhythm to the everyday. Its solid Matti wood frame is set with deep green handmade tiles, each one slightly different, while scattered beige tiles break the grid like pieces mid-game.",
+    productType: "",
+    tags: [],
+    collections: { edges: [{ node: { title: "Of Exploration", handle: "of-exploration" } }] },
+    featuredImage: {
+      url: "https://cdn.shopify.com/s/files/1/0565/9954/3866/files/Noku_ofExplorations_MahjongBench_03.webp?v=1793445618",
+      altText: "Mahjong Table"
+    },
+    variants: {
+      edges: [
+        {
+          node: {
+            id: "gid://shopify/ProductVariant/41873061314618",
+            title: "Matti",
+            price: { amount: "28000.0", currencyCode: "INR" }
+          }
+        }
+      ]
+    }
+  },
+  {
+    id: "gid://shopify/Product/7689602531386",
+    title: "Taiyo Bench",
+    handle: "taiyo-bench",
+    description: "A deep red sun, block-printed by hand, sits on a cushion that stretches the length of a slim teak frame. The Taiyo takes the ease of a diwan and the clean lines of a bench, and lands quietly between the two.",
+    productType: "bench",
+    tags: [],
+    collections: { edges: [{ node: { title: "Of Exploration", handle: "of-exploration" } }] },
+    space: { value: "Living" },
+    featuredImage: {
+      url: "https://cdn.shopify.com/s/files/1/0565/9954/3866/files/Noku_ofExplorations_TaiyoBench_01.webp?v=1794928855",
+      altText: "Taiyo Bench"
+    },
+    variants: {
+      edges: [
+        {
+          node: {
+            id: "gid://shopify/ProductVariant/41943528767546",
+            title: "Reclaimed teak",
+            price: { amount: "50000.0", currencyCode: "INR" }
+          }
+        }
+      ]
+    }
+  },
+  {
+    id: "gid://shopify/Product/7696979034170",
+    title: "Chandigarh Chair",
+    handle: "chandigarh-chair",
+    description: "The classic Chandigarh chair, reworked for the study. Its armrests are flattened into broad, level ledges that rest the elbows through long hours at a desk, while the solid teak frame keeps its V-shaped legs and hand-woven cane back. The seat cushion is upholstered in a fabric of your choosing, like the bright woven stripe shown here.",
+    productType: "chair",
+    tags: ["chair"],
+    collections: { edges: [{ node: { title: "Of Exploration", handle: "of-exploration" } }] },
+    space: { value: "Living" },
+    featuredImage: {
+      url: "https://cdn.shopify.com/s/files/1/0565/9954/3866/files/Noku_ofMemories_Chair12A2_01.webp?v=1797684799",
+      altText: "Chandigarh Chair"
+    },
+    variants: {
+      edges: [
+        {
+          node: {
+            id: "gid://shopify/ProductVariant/41965086998586",
+            title: "Teak",
+            price: { amount: "35000.0", currencyCode: "INR" }
+          }
+        }
+      ]
+    }
+  },
+  {
+    id: "gid://shopify/Product/7738991542330",
+    title: "Chair 46 B1",
+    handle: "chair-46-b1",
+    description: "Solid teak wood with a curved fabric upholstered backrest and a cushioned seat",
+    productType: "chair",
+    tags: [],
+    collections: { edges: [{ node: { title: "Of Exploration", handle: "of-exploration" } }] },
+    space: { value: "Living" },
+    featuredImage: {
+      url: "https://cdn.shopify.com/s/files/1/0565/9954/3866/files/Noku_ofMemories_Chair46B1_01.webp?v=1798620044",
+      altText: "Chair 46 B1"
+    },
+    variants: {
+      edges: [
+        {
+          node: {
+            id: "gid://shopify/ProductVariant/42135545086010",
+            title: "Reclaimed teak",
+            price: { amount: "37000.0", currencyCode: "INR" }
+          }
+        }
+      ]
+    }
+  },
+  {
+    id: "gid://shopify/Product/7737835651130",
+    title: "Icing Cake stand",
+    handle: "icing-cake-stand",
+    description: "A 9in solid wood cake stand finished with food grade oils.",
+    productType: "accessories",
+    tags: [],
+    collections: { edges: [{ node: { title: "Small Objects", handle: "accessories" } }] },
+    space: { value: "Dining" },
+    featuredImage: {
+      url: "https://cdn.shopify.com/s/files/1/0565/9954/3866/files/Noku_ofMemories_CakeStand_01.webp?v=1798543459",
+      altText: "Icing Cake stand"
+    },
+    variants: {
+      edges: [
+        {
+          node: {
+            id: "gid://shopify/ProductVariant/42129555324986",
+            title: "Teak",
+            price: { amount: "3300.0", currencyCode: "INR" }
           }
         }
       ]
@@ -363,8 +588,8 @@ async function fetchProductsFromShopify() {
       console.log(`Loaded ${fetched.length} live products from Shopify.`);
       // Override fallback with live products
       productsList = fetched;
+      renderCollectionPills();
       renderProductsGrid();
-      setupDynamicFilters();
     }
   } catch (err) {
     console.error("Failed to connect to Shopify Storefront API. Using fallback data.", err);
@@ -497,10 +722,7 @@ function renderProductsGrid(animate = true) {
 
     // 2. Collection filter
     if (activeFilters.collection !== "all") {
-      const matchColl = p.collections?.edges?.some(edge => 
-        edge.node.title.toLowerCase().includes(activeFilters.collection) ||
-        edge.node.handle.toLowerCase().includes(activeFilters.collection)
-      );
+      const matchColl = p.collections?.edges?.some(edge => edge.node.handle === activeFilters.collection);
       if (!matchColl) return false;
     }
 
@@ -652,10 +874,22 @@ function renderProductsGrid(animate = true) {
   });
 }
 
-// Setup filter values dynamically from loaded product listing (for future scaling)
-function setupDynamicFilters() {
-  // If we want to dynamically hide filter options that are not present, we can code it here.
-  // Currently, we keep static high-end checkboxes/radio choices as designed.
+// One pill per collection that has pieces in productsList (live Shopify data, or
+// FALLBACK_PRODUCTS when Shopify is unreachable), so a new collection gets its pill by itself.
+function renderCollectionPills() {
+  const row = document.querySelector('.filter-collection-row');
+  if (!row) return;
+
+  const collections = new Map([['all', 'All']]);
+  productsList.flatMap(p => p.collections?.edges || [])
+    // Shopify ids count up, so this is oldest collection first. Fallback data has no ids and keeps its order.
+    .sort((a, b) => (a.node.id || '').localeCompare(b.node.id || '', 'en', { numeric: true }))
+    .forEach(({ node }) => collections.set(node.handle, node.title.replace(/^of\s+/i, ''))); // "Of Stillness" → "Stillness"
+
+  if (!collections.has(activeFilters.collection)) activeFilters.collection = 'all';
+  row.innerHTML = [...collections].map(([handle, label]) =>
+    `<button class="filter-collection-pill filter-collection-btn${handle === activeFilters.collection ? ' active' : ''}" data-value="${escHtml(handle)}">${escHtml(label)}</button>`
+  ).join('');
 }
 
 // ─── FILTER EVENT LISTENERS ───
@@ -671,14 +905,13 @@ function bindFilterEvents() {
   }
 
   // 2. Collection Selection
-  const collectionButtons = document.querySelectorAll('.filter-collection-btn');
-  collectionButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      collectionButtons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeFilters.collection = btn.dataset.value;
-      renderProductsGrid();
-    });
+  // Delegated, because the pills are redrawn when live data arrives.
+  document.querySelector('.filter-collection-row')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.filter-collection-btn');
+    if (!btn) return;
+    document.querySelectorAll('.filter-collection-btn').forEach(b => b.classList.toggle('active', b === btn));
+    activeFilters.collection = btn.dataset.value;
+    renderProductsGrid();
   });
 
   // 3. Space Selection (Select dropdown)
@@ -1140,6 +1373,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Load and render
   updateCartUI();
+  renderCollectionPills();
   renderProductsGrid(!listed.length);
   bindFilterEvents();
 
