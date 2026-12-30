@@ -85,7 +85,20 @@
   const isFeatured = p => p.featured?.value === 'true';
   const byFeatured = (a, b) => isFeatured(b) - isFeatured(a) || byNewest(a, b); // the default order
 
-  const api = { QUERY, isListed, byNewest, byFeatured };
+  // Catalogue search: every word typed has to match. Names, types and tags match on any part of
+  // a word, so results show while typing ("cha", "stool" in "Barstool"). Descriptions match whole
+  // words only, or "bed" finds every piece that suits a "bedroom". Plural and singular are the same.
+  const words = s => (s || '').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const singular = w => w.length < 4 ? w
+    : w.replace(/ies$/, 'y').replace(/(ch|sh|ss|x)es$/, '$1').replace(/([^s])s$/, '$1');
+  function matchesSearch(p, query) {
+    const label = words([p.title, p.productType, ...(p.tags || [])].join(' ')).flatMap(w => [w, singular(w)]);
+    const desc = new Set(words(p.description).map(singular));
+    return words(query).every(q =>
+      label.some(w => w.includes(q) || w.includes(singular(q))) || desc.has(singular(q)));
+  }
+
+  const api = { QUERY, isListed, byNewest, byFeatured, matchesSearch };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.NOKU_PRODUCTS = api;
 })(this);

@@ -711,14 +711,7 @@ function renderProductsGrid(animate = true) {
   // Filter memory list
   let filtered = productsList.filter(p => {
     // 1. Search Query
-    if (activeFilters.search.trim() !== "") {
-      const q = activeFilters.search.toLowerCase();
-      const matchTitle = p.title.toLowerCase().includes(q);
-      const matchDesc = (p.description || '').toLowerCase().includes(q);
-      const matchType = (p.productType || '').toLowerCase().includes(q);
-      const matchTags = p.tags ? p.tags.some(t => t.toLowerCase().includes(q)) : false;
-      if (!matchTitle && !matchDesc && !matchType && !matchTags) return false;
-    }
+    if (!window.NOKU_PRODUCTS.matchesSearch(p, activeFilters.search)) return false;
 
     // 2. Collection filter
     if (activeFilters.collection !== "all") {
