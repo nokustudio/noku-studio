@@ -4,7 +4,8 @@
   const HERO = ['lounge-chair', 'sofa-2', 'round-dining-chair', 'barstool'];
   const section = document.getElementById('our-pieces'), grid = section.querySelector('.op-grid');
   const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
-  const query = `{ products(first: 50) { edges { node { handle title productType featuredImage { url }
+  const query = `{ products(first: 100, sortKey: CREATED_AT, reverse: true) { edges { node { handle title productType featuredImage { url }
+    featured: metafield(namespace: "custom", key: "featured") { value }
     priceRange { minVariantPrice { amount } }
     featuredVariant: metafield(namespace: "custom", key: "featured_variant") { reference { ... on ProductVariant { title image { url } } } }
     variants(first: 50) { edges { node { title image { url } } } } } } } }`;
@@ -13,11 +14,14 @@
 
   fetchFromShopify(query).then(data => {
     const all = (data?.data?.products?.edges || []).map(e => e.node);
-    // one piece per category, categories the hero doesn't already show first; one row of four
+    // one piece per category: its newest custom.featured piece, else its newest. Categories the
+    // hero doesn't already show go first, featured ones leading; one row of four
+    const isFeatured = p => p.featured?.value === 'true';
     const type = p => (p.productType || p.handle).toLowerCase().trim();
     const heroTypes = all.filter(p => HERO.includes(p.handle)).map(type), seen = new Set();
     const items = all
       .filter(p => !HERO.includes(p.handle) && p.featuredImage && +p.priceRange.minVariantPrice.amount > 0)   // skips unpriced placeholders
+      .sort((a, b) => isFeatured(b) - isFeatured(a))   // stable, so each half stays newest first
       .filter(p => !seen.has(type(p)) && seen.add(type(p)))
       .sort((a, b) => heroTypes.includes(type(a)) - heroTypes.includes(type(b)))
       .slice(0, 4);
