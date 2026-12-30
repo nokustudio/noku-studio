@@ -750,7 +750,11 @@ function renderProductsGrid(animate = true) {
   });
 
   // Sort list
-  if (activeFilters.sort === 'name-asc') {
+  if (activeFilters.sort === 'featured') {
+    filtered.sort(window.NOKU_PRODUCTS.byFeatured);
+  } else if (activeFilters.sort === 'newest') {
+    filtered.sort(window.NOKU_PRODUCTS.byNewest);
+  } else if (activeFilters.sort === 'name-asc') {
     filtered.sort((a, b) => a.title.localeCompare(b.title));
   } else if (activeFilters.sort === 'name-desc') {
     filtered.sort((a, b) => b.title.localeCompare(a.title));

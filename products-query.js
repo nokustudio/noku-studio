@@ -12,6 +12,7 @@
           handle
           description
           productType
+          createdAt
           tags
           collections(first: 5) {
             edges {
@@ -27,6 +28,7 @@
             altText
           }
           purchaseMode: metafield(namespace: "custom", key: "purchasemode") { value }
+          featured: metafield(namespace: "custom", key: "featured") { value }
           space: metafield(namespace: "custom", key: "space") { value }
           featuredVariant: metafield(namespace: "custom", key: "featured_variant") {
             reference {
@@ -78,7 +80,12 @@
     return !(hasNoImage || allVariantsZeroPrice || hasDraftTitle);
   }
 
-  const api = { QUERY, isListed };
+  // Comparators for the catalogue. Fallback products carry neither field and keep their order.
+  const byNewest = (a, b) => (b.createdAt || '').localeCompare(a.createdAt || '');
+  const isFeatured = p => p.featured?.value === 'true';
+  const byFeatured = (a, b) => isFeatured(b) - isFeatured(a) || byNewest(a, b); // the default order
+
+  const api = { QUERY, isListed, byNewest, byFeatured };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.NOKU_PRODUCTS = api;
 })(this);

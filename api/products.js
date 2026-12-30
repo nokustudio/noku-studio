@@ -4,7 +4,7 @@
 // over the grid (filters, sort, cart) exactly as before.
 const fs = require('fs');
 const path = require('path');
-const { QUERY, isListed } = require('../products-query.js');
+const { QUERY, isListed, byFeatured } = require('../products-query.js');
 
 const SHOP = 'https://6b5390-f8.myshopify.com/api/2024-04/graphql.json';
 const TOKEN = '7b62ad5d7d665bebe383ff2d3c36c0b0'; // public Storefront token, same one the site uses
@@ -58,7 +58,7 @@ function card(p) {
 }
 
 function render(products) {
-  const listed = (products.edges || []).map(e => e.node).filter(isListed);
+  const listed = (products.edges || []).map(e => e.node).filter(isListed).sort(byFeatured); // same default order as products.js
   if (!listed.length) return TEMPLATE;
   // "<" escaped so Shopify text can never close the script tag. type application/json is a
   // data block, never executed, so the CSP needs no 'unsafe-inline' for it.
