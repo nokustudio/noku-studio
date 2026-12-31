@@ -85,17 +85,20 @@
   const isFeatured = p => p.featured?.value === 'true';
   const byFeatured = (a, b) => isFeatured(b) - isFeatured(a) || byNewest(a, b); // the default order
 
-  // Catalogue search: every word typed has to match. Names, types and tags match on any part of
-  // a word, so results show while typing ("cha", "stool" in "Barstool"). Descriptions match whole
-  // words only, or "bed" finds every piece that suits a "bedroom". Plural and singular are the same.
+  // Catalogue search: every word typed has to match something. Plural and singular are the same.
+  // - name, type, tags: any part of a word, so results show while typing ("cha", "stool" in "Barstool")
+  // - wood/fabric options: the start of a word ("lea" finds Leather)
+  // - custom.space: whole words only, or "bed" finds every piece set to Bedroom
+  // Descriptions are left out on purpose: they mention other furniture and pull in unrelated pieces.
   const words = s => (s || '').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   const singular = w => w.length < 4 ? w
     : w.replace(/ies$/, 'y').replace(/(ch|sh|ss|x)es$/, '$1').replace(/([^s])s$/, '$1');
   function matchesSearch(p, query) {
     const label = words([p.title, p.productType, ...(p.tags || [])].join(' ')).flatMap(w => [w, singular(w)]);
-    const desc = new Set(words(p.description).map(singular));
-    return words(query).every(q =>
-      label.some(w => w.includes(q) || w.includes(singular(q))) || desc.has(singular(q)));
+    const options = words((p.variants?.edges || []).map(e => e.node.title).join(' '));
+    const space = p.space?.value ? words(`${p.space.value} room`) : []; // "living room" works too
+    return words(query).every(q => [q, singular(q)].some(t =>
+      label.some(w => w.includes(t)) || options.some(w => w.startsWith(t)) || space.includes(t)));
   }
 
   const api = { QUERY, isListed, byNewest, byFeatured, matchesSearch };
