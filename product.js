@@ -619,15 +619,15 @@ function renderProductPage() {
       </div>
 
       <!-- Detailed Swatch Description Block -->
-      <div id="selected-materials-box" class="material-details-box" style="display: none;">
-        <div class="material-details-header">
+      <details id="selected-materials-box" class="material-details-box" style="display: none;">
+        <summary class="material-details-header">
           <h3 class="box-title">Material Details</h3>
-          <span class="dropdown-icon">▼</span>
-        </div>
-        <div class="material-details-grid" id="materials-grid-container" style="display: none; margin-top: 16px;">
+          <span class="dropdown-icon" aria-hidden="true">▼</span>
+        </summary>
+        <div class="material-details-grid" id="materials-grid-container">
           <!-- Filled dynamically when swatches are selected -->
         </div>
-      </div>
+      </details>
 
       <!-- Dimensions Block -->
       <div class="option-group dimensions-option-group">
@@ -783,26 +783,6 @@ function renderProductPage() {
       renderRelatedProducts();
     });
   });
-
-  // Toggle material details dropdown
-  const materialBox = document.getElementById('selected-materials-box');
-  if (materialBox) {
-    const header = materialBox.querySelector('.material-details-header');
-    const container = document.getElementById('materials-grid-container');
-    const icon = materialBox.querySelector('.dropdown-icon');
-    if (header && container && icon) {
-      header.addEventListener('click', () => {
-        const isOpen = container.style.display === 'flex' || container.style.display === 'block';
-        if (isOpen) {
-          container.style.display = 'none';
-          icon.style.transform = 'rotate(0deg)';
-        } else {
-          container.style.display = 'flex';
-          icon.style.transform = 'rotate(180deg)';
-        }
-      });
-    }
-  }
 
   // Render dimension images and 3D model if present
   const dimensionsSection = document.getElementById('product-dimensions-section');
@@ -1001,7 +981,7 @@ function updateVariantDisplays(isInitial = false) {
         </div>
       `;
       materialsGrid.innerHTML = gridHtml;
-      materialBox.style.display = 'flex';
+      materialBox.style.display = 'block';
       console.log('Injected material details grid HTML. Displaying box.');
     } else {
       materialBox.style.display = 'none';

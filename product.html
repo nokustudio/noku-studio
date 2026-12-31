@@ -364,11 +364,8 @@
     .material-details-box {
       border: 1px solid var(--border-soft);
       border-radius: 12px;
-      padding: 24px;
       background-color: rgba(237, 230, 218, 0.25);
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
+      transition: background-color var(--dur-hover) var(--ease-out), border-color var(--dur-hover) var(--ease-out);
     }
 
     .discover-more-link {
@@ -462,19 +459,51 @@
       align-items: center;
       cursor: pointer;
       user-select: none;
-      width: 100%;
+      padding: 24px;   /* on the header, not the box, so the whole closed rectangle is the click target */
+      border-radius: 12px;
+      list-style: none;
+    }
+
+    .material-details-header::-webkit-details-marker {
+      display: none;
+    }
+
+    .material-details-header:focus-visible {
+      outline: 2px solid var(--chamoisee);
+      outline-offset: 2px;
     }
 
     .dropdown-icon {
       font-size: 0.625rem;
       color: var(--chamoisee);
-      transition: transform 0.3s ease;
+      transition: transform var(--dur-hover) var(--ease-out), translate var(--dur-hover) var(--ease-out);
+    }
+
+    .material-details-box[open] .dropdown-icon {
+      transform: rotate(180deg);
+    }
+
+    /* the arrow leans the way the box will move */
+    @media (hover: hover) {
+      .material-details-box:has(.material-details-header:hover) {
+        background-color: var(--cream);
+        border-color: var(--chamoisee);
+      }
+
+      .material-details-header:hover .dropdown-icon {
+        translate: 0 3px;
+      }
+
+      .material-details-box[open] .material-details-header:hover .dropdown-icon {
+        translate: 0 -3px;
+      }
     }
 
     .material-details-grid {
       display: flex;
       flex-direction: column;
       gap: 24px;
+      padding: 12px 24px 24px;
     }
 
     .material-detail-item {
